@@ -1,0 +1,83 @@
+.root {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.core {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.text {
+  position: relative;
+}
+
+.canvas {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.back {
+  z-index: -1;
+}
+
+.front {
+  z-index: 1;
+}
+
+.fire .text {
+  animation: fire-glow 500ms ease-in-out infinite alternate;
+}
+
+.electric .text {
+  animation: electric-glow 1.8s ease-in-out infinite alternate;
+}
+
+.water .text {
+  filter: drop-shadow(0 0.04em 0.08em rgba(30, 140, 255, 0.8));
+}
+
+.grass .text {
+  filter: drop-shadow(0 0.06em 0.05em rgba(0, 40, 0, 0.7));
+}
+
+.psychic .text {
+  animation: psychic-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes fire-glow {
+  from {
+    filter: drop-shadow(0 0 0.05em #ffb000) drop-shadow(0 -0.04em 0.12em #ff3d00);
+  }
+  to {
+    filter: drop-shadow(0 0 0.08em #ffd000) drop-shadow(0 -0.08em 0.2em #ff5a00);
+  }
+}
+
+@keyframes electric-glow {
+  from {
+    filter: drop-shadow(0 0 0.05em #fff3a0) drop-shadow(0 0 0.14em #ffc400);
+  }
+  to {
+    filter: drop-shadow(0 0 0.08em #fff3a0) drop-shadow(0 0 0.26em #ffc400);
+  }
+}
+
+@keyframes psychic-glow {
+  from {
+    filter: drop-shadow(0 0 0.06em #f95587);
+  }
+  to {
+    filter: drop-shadow(0 0 0.2em #a33ea1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text {
+    animation: none !important;
+  }
+}

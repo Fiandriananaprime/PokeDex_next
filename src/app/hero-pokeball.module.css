@@ -1,0 +1,271 @@
+.showcase {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  isolation: isolate;
+  border-radius: 50%;
+}
+
+.canvas,
+.pokemonLayer,
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  z-index: 1;
+}
+
+.energyRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 34%;
+  aspect-ratio: 1;
+  border: 3px solid color-mix(in srgb, var(--palette-accent), transparent 18%);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--palette-accent), transparent 52%);
+  transform: translate(-50%, -50%) scale(0.55);
+}
+
+.pokemonLayer {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pokemonSprite {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: auto;
+  max-width: 29%;
+  max-height: 29%;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 5px 8px rgba(27, 47, 69, 0.26));
+  transform: translate(-50%, -50%) scale(0.08);
+}
+
+.showcase[data-phase="opening"] .energyRing,
+.showcase[data-phase="open"] .energyRing {
+  animation: energy-open 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.showcase[data-phase="closing"] .energyRing,
+.showcase[data-phase="done"] .energyRing {
+  animation: energy-close 760ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+.showcase[data-phase="opening"] .pokemonSprite,
+.showcase[data-phase="open"] .pokemonSprite {
+  animation: pokemon-emerge 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay)
+    both;
+}
+
+.showcase[data-phase="closing"] .pokemonSprite,
+.showcase[data-phase="done"] .pokemonSprite {
+  animation: pokemon-return 620ms cubic-bezier(0.55, 0, 1, 0.45) var(--delay)
+    both;
+}
+
+.particles {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.particles span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--palette-accent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--palette-accent), transparent 10%),
+    0 0 24px color-mix(in srgb, var(--palette-accent), transparent 40%);
+  opacity: 0;
+}
+
+.showcase[data-phase="opening"] .particles span {
+  animation: particle-burst 720ms ease-out var(--delay) both;
+}
+
+.showcase[data-phase="closing"] .particles span,
+.showcase[data-phase="done"] .particles span {
+  animation: particle-implode 680ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+.loadingLabel,
+.errorLabel {
+  position: absolute;
+  right: 2px;
+  bottom: 30px;
+  z-index: 4;
+  max-width: 180px;
+  padding: 7px 10px;
+  border: 1px solid var(--palette-border);
+  border-radius: 999px;
+  background: var(--palette-surface);
+  color: var(--palette-muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(21, 35, 55, 0.08);
+}
+
+.errorLabel {
+  border-color: #f0c4bd;
+  color: #a53d2d;
+}
+
+.playSurface {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.playSurface:hover {
+  background: color-mix(in srgb, var(--palette-accent), transparent 94%);
+}
+
+.playSurface:focus-visible {
+  outline: 3px solid var(--palette-accent);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes pokemon-emerge {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.08);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1.12);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1);
+  }
+}
+
+@keyframes pokemon-return {
+  from {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.05);
+  }
+}
+
+@keyframes energy-open {
+  from {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+
+@keyframes energy-close {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(2.15);
+  }
+
+  48% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+}
+
+@keyframes particle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.1);
+  }
+}
+
+@keyframes particle-implode {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.15);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1.35);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energyRing,
+  .pokemonSprite,
+  .particles span {
+    animation: none !important;
+  }
+}
