@@ -14,13 +14,24 @@ export default function ComparePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const cached = readPokemonCache();
-    if (cached) { setPokemon(cached); setLoading(false); return; }
     const controller = new AbortController();
-    void fetchPokemonRanking(controller.signal, () => {}).then(data => { setPokemon(data); savePokemonCache(data); })
-      .catch(() => setPokemon([]))
-      .finally(() => setLoading(false));
-    return () => controller.abort();
+    let active = true;
+    void Promise.resolve().then(async () => {
+      const cached = readPokemonCache();
+      if (cached) {
+        if (active) { setPokemon(cached); setLoading(false); }
+        return;
+      }
+      try {
+        const data = await fetchPokemonRanking(controller.signal, () => {});
+        if (active) { setPokemon(data); savePokemonCache(data); }
+      } catch {
+        if (active) setPokemon([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    });
+    return () => { active = false; controller.abort(); };
   }, []);
 
   const filtered = useMemo(() => pokemon.filter(p => !selected.includes(p.id) && (p.name.includes(query.toLowerCase()) || String(p.id) === query)).slice(0, 10), [pokemon, selected, query]);
