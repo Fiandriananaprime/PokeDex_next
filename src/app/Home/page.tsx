@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -20,6 +19,7 @@ import {
   type StatFilters,
   type StatRange,
 } from "@/lib/pokemon-filters";
+import PokemonCard from "@/components/PokemonCard";
 import styles from "./home.module.css";
 
 const HeroPokeball = dynamic(() => import("../HeroPokeball"), {
@@ -671,64 +671,20 @@ export default function HomePage() {
         {visiblePokemon.length > 0 ? (
           <div className={styles.grid}>
             {visiblePokemon.map((entry) => (
-              <Link
-                className={styles.cardLink}
-                href={`/pokemon/${encodeURIComponent(entry.name)}`}
-                key={entry.id}
-                aria-label={`View ${entry.name} details`}
-              >
-                <article className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <span className={styles.number}>
-                      #{String(entry.id).padStart(4, "0")}
-                    </span>
-                    <span className={styles.score}>MMR {entry.mmr}</span>
-                  </div>
-                  <div className={styles.spriteStage}>
-                    <span className={styles.spriteHalo} aria-hidden="true" />
-                    <Image
-                      className={styles.sprite}
-                      src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${entry.id}.png`}
-                      alt=""
-                      width={112}
-                      height={112}
-                      unoptimized
-                    />
-                  </div>
-                  <h3>{entry.name}</h3>
-                  <div className={styles.types}>
-                    {entry.types.map((type) => {
-                      const typeInfo = POKEMON_TYPES.find(
-                        (candidate) =>
-                          candidate.name === type.toLowerCase(),
-                      );
-                      const typeStyle = typeInfo
-                        ? ({
-                            "--type-color": typeInfo.color,
-                          } as CSSProperties & { "--type-color": string })
-                        : undefined;
-
-                      return (
-                        <span
-                          className={styles.typeBadge}
-                          key={type}
-                          style={typeStyle}
-                        >
-                          {typeInfo && (
-                            <span
-                              className={styles.typeBadgeEmoji}
-                              aria-hidden="true"
-                            >
-                              {typeInfo.emoji}
-                            </span>
-                          )}
-                          {type}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </article>
-              </Link>
+              <div className={styles.cardItem} key={entry.id}>
+                <PokemonCard
+                  pokemon={entry.id}
+                  lang="en"
+                  width={264}
+                  defaultFlipped={false}
+                />
+                <Link
+                  className={styles.cardCaption}
+                  href={`/pokemon/${encodeURIComponent(entry.name)}`}
+                >
+                  MMR {entry.mmr} · View {entry.name} details
+                </Link>
+              </div>
             ))}
           </div>
         ) : (
