@@ -18,6 +18,7 @@ export default function ComparePage() {
     if (cached) { setPokemon(cached); setLoading(false); return; }
     const controller = new AbortController();
     void fetchPokemonRanking(controller.signal, () => {}).then(data => { setPokemon(data); savePokemonCache(data); })
+      .catch(() => setPokemon([]))
       .finally(() => setLoading(false));
     return () => controller.abort();
   }, []);
