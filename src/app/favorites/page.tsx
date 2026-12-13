@@ -15,7 +15,7 @@ export default function FavoritesPage() {
     if (loading || !supabase || !user) return;
     let active = true;
     void supabase.from("pokemon_favorites").select("pokemon_id").eq("user_id", user.id).order("created_at", { ascending: false })
-      .then(({ data, error }) => {
+      .then(async ({ data, error }) => {
         if (!active) return;
         const cached = readPokemonCache();
         const cache = cached ?? await fetchPokemonRanking(new AbortController().signal, () => {});
