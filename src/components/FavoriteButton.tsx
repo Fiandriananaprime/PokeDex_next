@@ -10,7 +10,7 @@ export default function FavoriteButton({ pokemonId }: { pokemonId: number }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!supabase || !user) { setFavorite(false); return; }
+    if (!supabase || !user) { void Promise.resolve().then(() => setFavorite(false)); return; }
     let active = true;
     void supabase.from("pokemon_favorites").select("pokemon_id").eq("user_id", user.id).eq("pokemon_id", pokemonId).maybeSingle()
       .then(({ data }) => { if (active) setFavorite(Boolean(data)); });
