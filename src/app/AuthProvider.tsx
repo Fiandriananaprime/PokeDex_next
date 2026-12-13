@@ -10,10 +10,10 @@ const AuthContext = createContext<AuthContextValue>({ supabase: null, user: null
 export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase = useMemo(() => getSupabase(), []);
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getSupabase()));
 
   useEffect(() => {
-    if (!supabase) { setLoading(false); return; }
+    if (!supabase) return;
     let active = true;
     void supabase.auth.getUser().then(({ data, error }) => {
       if (active) { setUser(error ? null : data.user); setLoading(false); }
