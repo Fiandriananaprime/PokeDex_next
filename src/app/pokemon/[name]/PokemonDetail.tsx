@@ -8,6 +8,8 @@ import { POKEMON_TYPES } from "@/lib/pokemon-filters";
 import { ThemeSelector } from "@/app/ThemeProvider";
 import { fetchPokemonDetail, type PokemonDetail as PokemonDetailData } from "@/lib/pokemon-detail";
 import DetailTabs from "./DetailTabs";
+import AccountNav from "@/components/AccountNav";
+import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./detail.module.css";
 
 type Props = {
@@ -122,7 +124,7 @@ export default function PokemonDetail({ name }: Props) {
           </Link>
           <div className={styles.topbarActions}>
             <ThemeSelector />
-            <span className={styles.topbarLabel}>NATIONAL ARCHIVES</span>
+            <AccountNav />
           </div>
         </header>
 
@@ -130,6 +132,7 @@ export default function PokemonDetail({ name }: Props) {
           <section className={styles.profileCard} style={profileStyle}>
             <div className={styles.profileTop}>
               <span className={styles.archiveTag}>{pokemon.genus}</span>
+              <FavoriteButton pokemonId={pokemon.id} />
               <span className={styles.pokemonNumber}>
                 # {String(pokemon.id).padStart(4, "0")}
               </span>
