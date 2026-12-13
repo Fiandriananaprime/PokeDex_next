@@ -20,6 +20,7 @@ import {
   type StatRange,
 } from "@/lib/pokemon-filters";
 import PokemonCard from "@/components/PokemonCard";
+import AccountNav from "@/components/AccountNav";
 import styles from "./home.module.css";
 
 const HeroPokeball = dynamic(() => import("../HeroPokeball"), {
@@ -371,7 +372,7 @@ export default function HomePage() {
         </Link>
         <div className={styles.headerActions}>
           <ThemeSelector />
-          <span className={styles.archiveLabel}>NATIONAL ARCHIVE</span>
+          <AccountNav />
         </div>
       </header>
 
