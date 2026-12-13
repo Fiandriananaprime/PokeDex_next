@@ -632,6 +632,28 @@
   gap: 16px;
 }
 
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cardCaption {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--palette-muted, var(--palette-text));
+  text-decoration: none;
+  text-align: center;
+}
+
+.cardCaption:hover {
+  color: var(--palette-accent);
+  text-decoration: underline;
+}
+
 .cardLink {
   display: block;
   min-width: 0;
