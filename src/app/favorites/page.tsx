@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/app/AuthProvider";
-import { readPokemonCache, type PokemonEntry } from "@/lib/pokemon";
+import { readPokemonCache, fetchPokemonRanking, savePokemonCache, type PokemonEntry } from "@/lib/pokemon";
 import AccountNav from "@/components/AccountNav";
 
 export default function FavoritesPage() {
@@ -18,7 +18,9 @@ export default function FavoritesPage() {
     void supabase.from("pokemon_favorites").select("pokemon_id").eq("user_id", user.id).order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (!active) return;
-        const cache = readPokemonCache() ?? [];
+        const cached = readPokemonCache();
+        const cache = cached ?? await fetchPokemonRanking(new AbortController().signal, () => {});
+        if (!cached) savePokemonCache(cache);
         setFavorites(error ? [] : (data ?? []).map(row => cache.find(p => p.id === row.pokemon_id)).filter((p): p is PokemonEntry => Boolean(p)));
         setBusy(false);
       });
