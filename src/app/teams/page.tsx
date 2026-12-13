@@ -21,16 +21,18 @@ export default function TeamsPage() {
 
   useEffect(() => {
     let active = true;
-    const cached = readPokemonCache();
-    if (cached) setPokemon(cached);
-    else {
-      const controller = new AbortController();
-      void fetchPokemonRanking(controller.signal, () => {}).then(data => {
+    const controller = new AbortController();
+    void Promise.resolve().then(async () => {
+      const cached = readPokemonCache();
+      if (cached) { if (active) setPokemon(cached); return; }
+      try {
+        const data = await fetchPokemonRanking(controller.signal, () => {});
         if (active) { setPokemon(data); savePokemonCache(data); }
-      }).catch(() => { if (active) setNotice("Could not load the Pokémon list. Open the Pokédex once and try again."); });
-      return () => { active = false; controller.abort(); };
-    }
-    return () => { active = false; };
+      } catch {
+        if (active) setNotice("Could not load the Pokémon list. Open the Pokédex once and try again.");
+      }
+    });
+    return () => { active = false; controller.abort(); };
   }, []);
 
   useEffect(() => {
