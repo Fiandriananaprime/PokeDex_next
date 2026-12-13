@@ -9,11 +9,10 @@ import AccountNav from "@/components/AccountNav";
 export default function FavoritesPage() {
   const { supabase, user, loading } = useAuth();
   const [favorites, setFavorites] = useState<PokemonEntry[]>([]);
-  const [busy, setBusy] = useState(true);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (loading) return;
-    if (!supabase || !user) { setBusy(false); return; }
+    if (loading || !supabase || !user) return;
     let active = true;
     void supabase.from("pokemon_favorites").select("pokemon_id").eq("user_id", user.id).order("created_at", { ascending: false })
       .then(({ data, error }) => {
@@ -22,7 +21,7 @@ export default function FavoritesPage() {
         const cache = cached ?? await fetchPokemonRanking(new AbortController().signal, () => {});
         if (!cached) savePokemonCache(cache);
         setFavorites(error ? [] : (data ?? []).map(row => cache.find(p => p.id === row.pokemon_id)).filter((p): p is PokemonEntry => Boolean(p)));
-        setBusy(false);
+        setLoaded(true);
       });
     return () => { active = false; };
   }, [supabase, user, loading]);
@@ -40,7 +39,7 @@ export default function FavoritesPage() {
     <section className="mx-auto max-w-6xl py-10">
       <p className="text-xs font-black tracking-[.2em]" style={{ color: "var(--palette-muted)" }}>YOUR COLLECTION</p>
       <h1 className="mt-2 text-4xl font-black">Favorite Pokémon</h1>
-      {loading || busy ? <p className="mt-8">Loading favorites…</p> : !user ? <p className="mt-8">Log in to sync your favorites. <Link href="/login" className="underline">Log in</Link></p> : favorites.length === 0 ? <p className="mt-8">No favorites yet. Open a Pokémon entry and save it here.</p> :
+      {loading || (user && !loaded) ? <p className="mt-8">Loading favorites…</p> : !user ? <p className="mt-8">Log in to sync your favorites. <Link href="/login" className="underline">Log in</Link></p> : favorites.length === 0 ? <p className="mt-8">No favorites yet. Open a Pokémon entry and save it here.</p> :
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {favorites.map(p => <article key={p.id} className="flex items-center gap-4 rounded-2xl border p-4" style={{ background: "var(--palette-surface)", borderColor: "var(--palette-border)" }}>
           <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`} alt="" width="88" height="88" loading="lazy" />
